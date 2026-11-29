@@ -18,8 +18,16 @@ A small companion mod for **Acts from the Past** (Slay the Spire 2) that adds th
 * **Shop music fix:** shops inside the Slay the Spire 1 acts play the regular Slay the Spire 2 merchant music
   (choose per-act matching music or a fixed act's music). Acts from the Past 1.0.7+ in this repo fixes shop
   music on its own too, so you can switch this option off if you prefer the built-in version.
+* **Act Toggler:** a list of every act in the game, grouped by slot (Act 1, Act 2, Act 3), each with a tickbox.
+  Untick an act and it will never be picked for your runs. It lists base game acts, the Acts from the Past acts and
+  acts added by other mods.
+  * If you untick every act of a slot, all of them are allowed again (a run always needs an act).
+  * In co-op the **host's** ticks decide for the whole lobby.
+  * If the lobby lets you choose Act 1 yourself, that choice still wins.
+  * In single player the base game shows you an act you have never seen first; that still happens, but only for
+    acts you left ticked.
 
-**Requires:** Slay the Spire 2 beta v0.113.0+, BaseLib 3.4.8+, and Acts from the Past 1.0.8+ (the version in this repo).
+**Requires:** Slay the Spire 2 beta v0.114.0+, BaseLib 3.4.8+, and Acts from the Past 1.0.8+ (the version in this repo).
 
 Everything is in **Settings → Mod Configuration → "Acts from the Past: Config Sub-Mod"**.
 

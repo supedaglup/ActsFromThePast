@@ -1,5 +1,9 @@
+using ActsFromThePastConfig.ActToggler;
 using BaseLib.Config;
+using BaseLib.Config.UI;
+using BaseLib.Extensions;
 using Godot;
+using MegaCrit.Sts2.Core.Models;
 
 namespace ActsFromThePastConfig;
 
@@ -109,6 +113,13 @@ public class AftpConfig : SimpleModConfig
     [ConfigSlider(0.25, 3.0, 0.05, Format = "x{0:0.00}")]
     public static double SoloDebuffs { get; set; } = 1.0;
 
+    // ───────────────────────── Act Toggler ─────────────────────────
+    // Acts that are switched off, by id, separated by commas. The tickboxes for this are built by hand in
+    // BuildActToggler, because the list of acts (which can include acts from other mods) is only known in game.
+
+    [ConfigHideInUI]
+    public static string DisabledActs { get; set; } = "";
+
     // ───────────────────────── plumbing ─────────────────────────
 
     private bool _hooked;
@@ -118,7 +129,18 @@ public class AftpConfig : SimpleModConfig
         // Make sure our English strings are in the localization table before BaseLib looks them up.
         ModLocalization.EnsureInjected();
 
-        base.SetupConfigUI(optionContainer);
+        // Same as SimpleModConfig.SetupConfigUI, with the Act Toggler section added before the reset button.
+        GenerateOptionsForAllProperties(optionContainer);
+        try
+        {
+            BuildActToggler(optionContainer);
+        }
+        catch (Exception e)
+        {
+            ModMain.Logger.Error($"Could not build the Act Toggler section: {e}");
+        }
+        AddRestoreDefaultsButton(optionContainer);
+        SetupFocusNeighbors(optionContainer);
 
         if (!_hooked)
         {
@@ -126,5 +148,81 @@ public class AftpConfig : SimpleModConfig
             ConfigChanged += (_, _) => Scaling.HostSync.OnLocalConfigChanged();
             _hooked = true;
         }
+    }
+
+    private void BuildActToggler(Control optionContainer)
+    {
+        var section = CreateCollapsibleSection("ActTogglerSection");
+        optionContainer.AddChild(section);
+        var content = section.ContentContainer;
+
+        var help = CreateRawLabelControl(ModLocalization.ActTogglerHelp, 22);
+        help.Name = "ActTogglerHelp";
+        help.FitContent = true;
+        help.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        help.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        help.CustomMinimumSize = new Vector2(0, 0);
+        content.AddChild(help);
+
+        var gameAssembly = typeof(ActModel).Assembly;
+        var groups = ModelDb.ActsByIndex;
+        var slot = 0;
+
+        for (var index = 0; index < groups.Count; index++)
+        {
+            var header = CreateRawLabelControl(
+                "[b]" + string.Format(ModLocalization.ActTogglerSlotHeader, index + 1) + "[/b]", 32);
+            header.Name = $"ActTogglerHeader{index + 1}";
+            header.CustomMinimumSize = new Vector2(0, 56);
+            content.AddChild(header);
+
+            var first = true;
+            foreach (var act in groups[index])
+            {
+                if (slot >= ActSlots.Count)
+                {
+                    ModMain.Logger.Warn($"Act Toggler: more than {ActSlots.Count} acts installed; the rest are not shown.");
+                    return;
+                }
+
+                var key = ActPool.Key(act);
+                var property = ActPool.SlotProperty(slot);
+                if (property == null) return;
+                ActPool.SlotActIds[slot] = key;
+                slot++;
+
+                if (!first) content.AddChild(CreateDividerControl());
+                first = false;
+
+                var tickbox = CreateRawTickboxControl(property);
+                var label = CreateRawLabelControl(ActLabel(act, gameAssembly), 28);
+                var row = new NConfigOptionRow(ModPrefix, "ActToggle" + key, label, tickbox);
+                tickbox.ClearFocusNeighbors();
+                content.AddChild(row);
+            }
+        }
+
+        for (; slot < ActSlots.Count; slot++) ActPool.SlotActIds[slot] = null;
+    }
+
+    private static string ActLabel(ActModel act, System.Reflection.Assembly gameAssembly)
+    {
+        string title;
+        try
+        {
+            title = act.Title.GetFormattedText();
+        }
+        catch
+        {
+            title = "";
+        }
+        if (string.IsNullOrWhiteSpace(title)) title = ActPool.Key(act);
+
+        var assembly = act.GetType().Assembly;
+        if (assembly == gameAssembly) return title;
+
+        var source = assembly.GetName().Name ?? "another mod";
+        if (source == "ActsFromThePast") source = "Acts from the Past";
+        return $"{title} [color=#9a9a9a]({source})[/color]";
     }
 }

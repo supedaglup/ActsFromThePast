@@ -8,7 +8,7 @@ scaling options the base mod lacks.
 | | |
 |---|---|
 | **Acts From The Past version** | 1.0.10 |
-| **Config Sub-Mod version** | 1.1.0 |
+| **Config Sub-Mod version** | 1.2.0 |
 | **Slay the Spire 2** | v0.114.0 (beta branch) |
 | **Requires** | [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 or newer |
 
@@ -87,6 +87,9 @@ page (**Settings → Mod Configuration → "Acts from the Past: Config Sub-Mod"*
 * **Scale up in later acts** (on by default): keeps the base game's small act-to-act increase on top of your values.
 * **Co-op safe:** the host's settings are sent to every player automatically, so everyone uses the same numbers.
 * An optional shop music fix for the Slay the Spire 1 acts (no longer needed with 1.0.7+, but available).
+* **Act Toggler** (new in 1.2.0): tick or untick each act (base game acts, Acts From The Past acts and acts from
+  other mods) to choose which ones can show up as Act 1, Act 2 and Act 3. If you untick every act of a slot, all of
+  them are allowed again, so a run can always start. In co-op the host's choices are used for everyone.
 
 Every player in a co-op lobby needs both mods. See the [sub-mod's README](ActsFromThePastConfig/README.md) for all
 the details and build instructions.

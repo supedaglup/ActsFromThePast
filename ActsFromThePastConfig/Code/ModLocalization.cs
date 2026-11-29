@@ -79,7 +79,18 @@ public static class ModLocalization
         ("SoloBlock", "Enemy Block", "Block gained by enemies in single player.\n\nBase game value: x1.00."),
         ("SoloBuffs", "Enemy buffs", "Multiplies every buff enemies give themselves in single player.\n\nBase game value: x1.00."),
         ("SoloDebuffs", "Debuffs on players", "Multiplies the amount of every debuff enemies put on you in single player.\n\nBase game value: x1.00."),
+
+        // Act Toggler
+        ("ActTogglerSection", "Act Toggler", null),
     };
+
+    /// <summary>Text for the Act Toggler page (built by hand in <see cref="AftpConfig"/>, not from properties).</summary>
+    public const string ActTogglerHelp =
+        "Untick an act to keep it out of your runs. Each act slot needs at least one act: if you untick all of them, " +
+        "all of them are allowed again. In co-op, the host's choices are used. If the lobby lets you pick Act 1 " +
+        "yourself, that choice still wins.";
+
+    public const string ActTogglerSlotHeader = "Act {0}";
 
     // Dropdown entries: (property name, enum value name, label)
     private static readonly (string Property, string Value, string Label)[] DropdownValues =
