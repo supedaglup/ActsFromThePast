@@ -3,12 +3,12 @@
   "name": "Acts from the Past",
   "author": "Cany0udance",
   "description": "Exordium, The City, and The Beyond from Slay the Spire 1 return as alternate acts!",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "has_pck": true,
   "has_dll": true,
   "dependencies": [
     { "id": "BaseLib", "min_version": "v3.4.8" }
   ],
   "affects_gameplay": true,
-  "min_game_version": "0.113.0"
+  "min_game_version": "0.114.0"
 }

@@ -1,4 +1,4 @@
-﻿using ActsFromThePast.Powers;
+using ActsFromThePast.Powers;
 using BaseLib.Abstracts;
 using Godot;
 using MegaCrit.Sts2.Core.Animation;
@@ -139,7 +139,30 @@ public sealed class Byrd : CustomMonsterModel
             null, new[] { typeof(Node) }, null);
         updateBoundsMethod?.Invoke(creatureNode, new object[] { newVisuals });
 
+        // The Fool's impaled arrows are drawn as children of the creature's visuals, so freeing the old visuals
+        // would make them vanish while the Byrd is still impaled. Re-attach a fresh arrow visual for each one,
+        // the same way the game does when an arrow lands (game v0.113+).
+        ReattachImpaledArrows(newVisuals);
+
         oldVisuals.QueueFree();
+    }
+
+    private void ReattachImpaledArrows(NCreatureVisuals newVisuals)
+    {
+        try
+        {
+            var impaled = Creature.GetPower<ImpaledPower>();
+            if (impaled == null) return;
+            foreach (var arrowSlot in impaled.Arrows)
+            {
+                var vfx = NImpaledArrowVfx.Create(Creature, arrowSlot);
+                if (vfx != null) newVisuals.AddChildSafely(vfx);
+            }
+        }
+        catch (Exception e)
+        {
+            MegaCrit.Sts2.Core.Logging.Log.Warn($"[ActsFromThePast] Could not re-attach impaled arrows to Byrd: {e.Message}");
+        }
     }
 
     public override async Task BeforeDeath(Creature creature)

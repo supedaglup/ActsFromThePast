@@ -7,15 +7,27 @@ scaling options the base mod lacks.
 
 | | |
 |---|---|
-| **Acts From The Past version** | 1.0.9 |
+| **Acts From The Past version** | 1.0.10 |
 | **Config Sub-Mod version** | 1.1.0 |
-| **Slay the Spire 2** | v0.113.0 (beta branch) |
+| **Slay the Spire 2** | v0.114.0 (beta branch) |
 | **Requires** | [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 or newer |
 
 All credit for the acts, enemies, events, art and audio goes to Cany0udance and the translators listed below. This
 fork only changes code so it keeps working (and the sub-mod is new work on top).
 
 ## What's new in this fork
+
+### 1.0.10: Slay the Spire 2 v0.114.0 (beta)
+* Rebuilt for v0.114.0. The game added a parameter to its card-upgrade function, so 1.0.9 would error the first time
+  Hexaghost's Inferno upgraded your Burns. Every other patch and game field the mod uses was checked and still matches.
+* **The Fool's arrows:** base-game enemies have special spots in their animation skeletons where arrows stick, so the
+  arrows move with the animation. The Slay the Spire 1 enemies don't have these, so arrows stick at the centre of the
+  body and move with the enemy as a whole, but not with individual limbs. (This is how every enemy worked in v0.113.0.)
+* Fixed arrows disappearing from a Byrd when it lands or takes off: it swaps its whole body when it does, which threw
+  the stuck arrows away with it. They are now re-attached to the new body.
+* Requires BaseLib 3.4.8 or newer. Note: until BaseLib's next release, BaseLib 3.4.8 itself has two small problems on
+  v0.114.0 (its credits-screen addition and upgraded-card previews on cards built with BaseLib). Neither mod in this
+  repository uses those features.
 
 ### 1.0.9: Dread and Blitz modes
 **Dread:** each Slay the Spire 1 boss now has its own *dominion*, the effect that a Dread boss spreads to every other
