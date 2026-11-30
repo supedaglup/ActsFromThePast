@@ -57,23 +57,36 @@ public static class ImpaledArrowFollowBonePatch
             {
                 var body = visuals.Body;
                 var boneName = FindClosestVisibleBone(body, ____frontArrowVisual.GlobalPosition);
-                if (boneName != null)
+                var front = boneName != null ? CreateBoneFollower(body, boneName, "AftpArrowFront") : null;
+                if (front != null)
                 {
-                    var front = CreateBoneFollower(body, boneName, "AftpArrowFront");
-                    var back = CreateBoneFollower(body, boneName, "AftpArrowBack");
-                    if (front != null && back != null)
+                    // Front half: rides on the bone, drawn on top of the enemy.
+                    ____frontArrowVisual.Reparent(front, true);
+
+                    // Back half: it has to be drawn BEHIND the enemy. Children of the Spine sprite are always drawn
+                    // over its body parts (ShowBehindParent has no effect there), so the back half lives in the
+                    // creature's visuals root instead, placed before the body and marked "behind parent" (the same
+                    // place the base game puts it for enemies without arrow slots). A RemoteTransform2D on the bone
+                    // copies the bone's movement onto it every frame.
+                    var back = new Node2D { Name = "AftpArrowBack", ShowBehindParent = true };
+                    visuals.AddChild(back);
+                    if (body.GetParent() == visuals) visuals.MoveChild(back, body.GetIndex());
+                    back.GlobalTransform = front.GlobalTransform;
+                    ____backArrowVisual.Reparent(back, true);
+
+                    var follow = new RemoteTransform2D
                     {
-                        back.ShowBehindParent = true;
-                        ____frontArrowVisual.Reparent(front, true);
-                        ____backArrowVisual.Reparent(back, true);
-                        ____frontSlotNode = front;
-                        ____backSlotNode = back;
-                    }
-                    else
-                    {
-                        front?.QueueFree();
-                        back?.QueueFree();
-                    }
+                        Name = "AftpArrowBackFollow",
+                        UseGlobalCoordinates = true,
+                        UpdatePosition = true,
+                        UpdateRotation = true,
+                        UpdateScale = true,
+                    };
+                    front.AddChild(follow);
+                    follow.RemotePath = follow.GetPathTo(back);
+
+                    ____frontSlotNode = front;
+                    ____backSlotNode = back;
                 }
             }
 

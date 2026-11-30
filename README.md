@@ -7,7 +7,7 @@ scaling options the base mod lacks.
 
 | | |
 |---|---|
-| **Acts From The Past version** | 1.0.11 |
+| **Acts From The Past version** | 1.0.12 |
 | **Config Sub-Mod version** | 1.2.1 |
 | **Slay the Spire 2** | v0.114.0 (beta branch) |
 | **Requires** | [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 or newer |
@@ -16,6 +16,10 @@ All credit for the acts, enemies, events, art and audio goes to Cany0udance and 
 fork only changes code so it keeps working (and the sub-mod is new work on top).
 
 ## What's new in this fork
+
+### 1.0.12: arrows go all the way through
+* The back half of an arrow (the feathered end) is now drawn behind the enemy again, so the arrow looks like it
+  goes through the body instead of lying on top of it.
 
 ### 1.0.11: The Fool's arrows follow the animation
 * Arrows stuck in a Slay the Spire 1 enemy are now pinned to the closest part of its animation skeleton, so they
