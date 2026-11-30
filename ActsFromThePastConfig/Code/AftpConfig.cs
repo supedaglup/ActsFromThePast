@@ -7,14 +7,6 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace ActsFromThePastConfig;
 
-public enum ShopMusicChoice
-{
-    MatchAct,
-    Act1,
-    Act2,
-    Act3,
-}
-
 /// <summary>
 /// The in-game settings page (Settings > Mod Configuration > "Acts from the Past: Config Sub-Mod").
 /// BaseLib builds the UI from these properties; the text for every row comes from <see cref="ModLocalization"/>.
@@ -31,11 +23,6 @@ public class AftpConfig : SimpleModConfig
     public static bool OnlyInLegacyActs { get; set; } = true;
 
     public static bool ScaleUpInLaterActs { get; set; } = true;
-
-    public static bool ShopMusicFix { get; set; } = true;
-
-    [ConfigVisibleIf(nameof(ShopMusicFix))]
-    public static ShopMusicChoice ShopMusicSource { get; set; } = ShopMusicChoice.MatchAct;
 
     // ───────────────────────── 2 players ─────────────────────────
     // Base game (Act 1): HP x2.2, Block x2.0, Buffs x2.2, Damage x1.0, Debuffs x1.0

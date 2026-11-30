@@ -15,9 +15,6 @@ A small companion mod for **Acts from the Past** (Slay the Spire 2) that adds th
 * **Co-op safe:** the host's settings are sent to everyone in the lobby automatically, so all players use the same numbers.
 * By default the sliders only apply inside the Slay the Spire 1 acts (Exordium, The City, The Beyond); one
   switch makes them apply everywhere.
-* **Shop music fix:** shops inside the Slay the Spire 1 acts play the regular Slay the Spire 2 merchant music
-  (choose per-act matching music or a fixed act's music). Acts from the Past 1.0.7+ in this repo fixes shop
-  music on its own too, so you can switch this option off if you prefer the built-in version.
 * **Act Toggler:** a list of every act in the game, grouped by slot (Act 1, Act 2, Act 3), each with a tickbox.
   Untick an act and it will never be picked for your runs. It lists base game acts, the Acts from the Past acts and
   acts added by other mods.
@@ -123,7 +120,8 @@ game or BaseLib changed their code since this mod was written; the error names e
 | `AwakenedOne.Phase2Hp` (Acts from the Past) | Phase 2 HP follows your HP slider (AFTP sets it by hand, bypassing the game's scaling) |
 | `Transient.CurrentAttackDamage` (Acts from the Past) | AFTP scales Transient's damage like HP in co-op; it now follows your HP slider |
 | `MultiplayerScalingModel.GetMultiplayerScaling` | Only *read*, to reproduce the game's act-to-act progression |
-| `NRunMusicController.UpdateTrack / UpdateMusic / StopMusic / ToggleMerchantTrack` | Shop music fix |
+| `ActModel.GetRandomList` | Act Toggler: leaves switched-off acts out of the run |
+| `LobbyBeginRunMessage.Serialize / Deserialize`, `StartRunLobby.HandleLobbyBeginRunMessage` | Act Toggler: sends the host's act choices to the other players |
 | `RunManager.SetUpNewMultiplayer / SetUpSavedMultiplayer` | Host sends its settings to the lobby |
 | `LocManager.GetTable` | Injects the settings text so no `.pck` file is required |
 
@@ -131,10 +129,10 @@ Each patch is applied separately and logs an error instead of crashing if the ga
 
 ## Compatibility notes
 
-* Built and checked against **Slay the Spire 2 v0.113.0 (beta)** and **BaseLib 3.4.8**: every patched game method,
+* Built and checked against **Slay the Spire 2 v0.114.0 (beta)** and **BaseLib 3.4.8**: every patched game method,
   its parameter names and types, and every private field the mod reads were verified against that game build.
 * Built for the Acts from the Past version in this repository (1.0.8). The patches that touch Acts from the Past
-  directly (Awakened One, Transient, its shop music) look their targets up by name; if one is missing they log a
+  directly (Awakened One, Transient) look their targets up by name; if one is missing they log a
   warning in the game's log and switch themselves off instead of crashing.
 * Every player in a co-op lobby needs the same version of this mod.
 

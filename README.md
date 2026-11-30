@@ -7,8 +7,8 @@ scaling options the base mod lacks.
 
 | | |
 |---|---|
-| **Acts From The Past version** | 1.0.10 |
-| **Config Sub-Mod version** | 1.2.0 |
+| **Acts From The Past version** | 1.0.11 |
+| **Config Sub-Mod version** | 1.2.1 |
 | **Slay the Spire 2** | v0.114.0 (beta branch) |
 | **Requires** | [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 or newer |
 
@@ -16,6 +16,15 @@ All credit for the acts, enemies, events, art and audio goes to Cany0udance and 
 fork only changes code so it keeps working (and the sub-mod is new work on top).
 
 ## What's new in this fork
+
+### 1.0.11: The Fool's arrows follow the animation
+* Arrows stuck in a Slay the Spire 1 enemy are now pinned to the closest part of its animation skeleton, so they
+  move with the body (bobbing, attacking, recoiling) like on base-game enemies, instead of floating at a fixed point.
+  This works automatically for every enemy, with no changes to the art files.
+* On small enemies (lice, small slimes, gremlins and the like) the arrow is shrunk to fit them, down to 60% of its
+  normal size. Normal-sized and large enemies keep the full-size arrow, the same as the base game.
+* Config Sub-Mod 1.2.1: removed its shop music fix. Acts From The Past already plays the shop music by itself
+  (since 1.0.7), so with both switched on the music played twice.
 
 ### 1.0.10: Slay the Spire 2 v0.114.0 (beta)
 * Rebuilt for v0.114.0. The game added a parameter to its card-upgrade function, so 1.0.9 would error the first time
@@ -86,7 +95,6 @@ page (**Settings → Mod Configuration → "Acts from the Past: Config Sub-Mod"*
   Switch it off to apply them in every act.
 * **Scale up in later acts** (on by default): keeps the base game's small act-to-act increase on top of your values.
 * **Co-op safe:** the host's settings are sent to every player automatically, so everyone uses the same numbers.
-* An optional shop music fix for the Slay the Spire 1 acts (no longer needed with 1.0.7+, but available).
 * **Act Toggler** (new in 1.2.0): tick or untick each act (base game acts, Acts From The Past acts and acts from
   other mods) to choose which ones can show up as Act 1, Act 2 and Act 3. If you untick every act of a slot, all of
   them are allowed again, so a run can always start. In co-op the host's choices are used for everyone.

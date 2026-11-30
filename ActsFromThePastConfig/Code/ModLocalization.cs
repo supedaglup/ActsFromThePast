@@ -28,10 +28,6 @@ public static class ModLocalization
             "ON: the multipliers below only apply while you are in Exordium, The City or The Beyond (the Slay the Spire 1 acts). Other acts keep the base game's co-op scaling.\n\nOFF: the multipliers apply in every act, including base game acts and acts from other mods.\n\nDefault: ON."),
         ("ScaleUpInLaterActs", "Scale up slightly in later acts (like the base game)",
             "The base game makes co-op enemies a bit tougher in later acts: Act 1 is x1.1 per player, Act 2 is x1.2, and the Act 3 boss is x1.3.\n\nON: the sliders below are your Act 1 values, and later acts go up by the same proportion as the base game.\n\nOFF: the exact slider value is used in every act.\n\nDefault: ON."),
-        ("ShopMusicFix", "Play the regular shop music in Acts from the Past shops",
-            "Shops inside the Slay the Spire 1 acts normally go quiet because the custom acts have no shop music. With this ON, the regular Slay the Spire 2 merchant music plays there instead.\n\nDefault: ON."),
-        ("ShopMusicSource", "Which act's shop music to use",
-            "Match act: Exordium uses the Act 1 music, The City uses Act 2, The Beyond uses Act 3.\n\nOr pick one act's shop music for all three."),
 
         // 2 players
         ("TwoPlayersSection", "2 Players", null),
@@ -95,10 +91,6 @@ public static class ModLocalization
     // Dropdown entries: (property name, enum value name, label)
     private static readonly (string Property, string Value, string Label)[] DropdownValues =
     {
-        ("ShopMusicSource", nameof(ShopMusicChoice.MatchAct), "Match act"),
-        ("ShopMusicSource", nameof(ShopMusicChoice.Act1), "Act 1 music"),
-        ("ShopMusicSource", nameof(ShopMusicChoice.Act2), "Act 2 music"),
-        ("ShopMusicSource", nameof(ShopMusicChoice.Act3), "Act 3 music"),
     };
 
     private static readonly FieldInfo? TranslationsField = FindTranslationsField();
