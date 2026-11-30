@@ -15,8 +15,8 @@ namespace ActsFromThePast.Patches.Creatures;
 /// rides on those so it moves with the animation. The Slay the Spire 1 skeletons don't have them, so the game used
 /// to stick the arrow at the enemy's centre point, where it floated still while the body moved.
 ///
-/// After the game places the arrow, we find the skeleton bone closest to where the arrow went in and pin the
-/// arrow to that bone with a SpineBoneNode, keeping its exact position and angle. From then on it follows that
+/// After the game places the arrow, we move it to the centre of what the skeleton draws, find the skeleton bone
+/// closest to that point and pin the arrow to that bone with a SpineBoneNode, keeping its exact position and angle. From then on it follows that
 /// part of the body (bobbing, attacking, getting hit). The game's own "pull the arrow out" code already works with
 /// the nodes we store, so retrieving the arrow and cleaning up behave like the base game.
 ///
@@ -56,7 +56,18 @@ public static class ImpaledArrowFollowBonePatch
             if (creatureNode.HasSpineAnimation && !visuals.IsUsingPhobiaModeBody && visuals.Body != null)
             {
                 var body = visuals.Body;
-                var boneName = FindClosestVisibleBone(body, ____frontArrowVisual.GlobalPosition);
+
+                // Aim for the middle of what the skeleton actually draws. The game uses the creature's CenterPos
+                // marker, which on many Slay the Spire 1 enemies sits off to the side of the body.
+                var target = SkeletonCenter(body);
+                if (target is { } centre)
+                {
+                    var shift = centre - __instance.GlobalPosition;
+                    ____frontArrowVisual.GlobalPosition += shift;
+                    ____backArrowVisual.GlobalPosition += shift;
+                }
+
+                var boneName = FindClosestVisibleBone(body, target ?? ____frontArrowVisual.GlobalPosition);
                 var front = boneName != null ? CreateBoneFollower(body, boneName, "AftpArrowFront") : null;
                 if (front != null)
                 {
@@ -110,6 +121,16 @@ public static class ImpaledArrowFollowBonePatch
         if (size.X <= 0 || size.Y <= 0) return 1f;
         var typical = Mathf.Sqrt(size.X * size.Y);
         return Mathf.Clamp(typical / FullSizeHitbox, MinArrowScale, 1f);
+    }
+
+    /// <summary>Centre of the skeleton's drawn area (its current pose), in global coordinates.</summary>
+    private static Vector2? SkeletonCenter(Node2D body)
+    {
+        var skeleton = body.Call("get_skeleton").AsGodotObject();
+        if (skeleton == null) return null;
+        var bounds = skeleton.Call("get_bounds").AsRect2();
+        if (bounds.Size.X <= 1f || bounds.Size.Y <= 1f) return null;
+        return body.ToGlobal(bounds.GetCenter());
     }
 
     /// <summary>

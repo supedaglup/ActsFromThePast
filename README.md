@@ -7,7 +7,7 @@ scaling options the base mod lacks.
 
 | | |
 |---|---|
-| **Acts From The Past version** | 1.0.12 |
+| **Acts From The Past version** | 1.0.13 |
 | **Config Sub-Mod version** | 1.2.1 |
 | **Slay the Spire 2** | v0.114.0 (beta branch) |
 | **Requires** | [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 3.4.8 or newer |
@@ -16,6 +16,12 @@ All credit for the acts, enemies, events, art and audio goes to Cany0udance and 
 fork only changes code so it keeps working (and the sub-mod is new work on top).
 
 ## What's new in this fork
+
+### 1.0.13: Big Fish fix, arrows aimed at the body's centre
+* **Big Fish:** the Box option always gives a random relic and adds Regret to your deck, like Slay the Spire 1. With
+  Rebalanced Mode on it used to give "The Box" card instead, which had no art and didn't work.
+* The Fool's arrows now go into the centre of what the enemy's skeleton is drawing, instead of the enemy's centre
+  marker, which on many Slay the Spire 1 enemies sat too far to the right.
 
 ### 1.0.12: arrows go all the way through
 * The back half of an arrow (the feathered end) is now drawn behind the enemy again, so the arrow looks like it

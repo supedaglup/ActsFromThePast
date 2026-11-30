@@ -1,4 +1,3 @@
-using ActsFromThePast.Cards;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -36,17 +35,8 @@ public sealed class BigFish : CustomEventModel
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
-        if (ActsFromThePastConfig.RebalancedMode)
-        {
-            return new EventOption[]
-            {
-                Option(Banana),
-                Option(Donut),
-                Option(BoxRebalanced, "INITIAL_REBALANCED",
-                    HoverTipFactory.FromCardWithCardHoverTips<TheBox>().ToArray())
-            };
-        }
-
+        // Rebalanced Mode used to swap the Box for "The Box" card, which never worked. The Box always gives a random
+        // relic and a Regret now, like Slay the Spire 1 (and the base game's own events).
         return new EventOption[]
         {
             Option(Banana),
@@ -73,11 +63,5 @@ public sealed class BigFish : CustomEventModel
         var relic = RelicFactory.PullNextRelicForRewardFromFront(Owner).ToMutable();
         await RelicCmd.Obtain(relic, Owner);
         SetEventFinished(PageDescription("BOX"));
-    }
-    
-    private async Task BoxRebalanced()
-    {
-        CardCmd.PreviewCardPileAdd(await CardPileCmd.Add(Owner.RunState.CreateCard<TheBox>(Owner), PileType.Deck), 2f);
-        SetEventFinished(PageDescription("BOX_REBALANCED"));
     }
 }
