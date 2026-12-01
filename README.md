@@ -17,17 +17,7 @@ fork only changes code so it keeps working (and the sub-mod is new work on top).
 
 ## What's new in this fork
 
-### 1.0.13: Big Fish fix, arrows aimed at the body's centre
-* **Big Fish:** the Box option always gives a random relic and adds Regret to your deck, like Slay the Spire 1. With
-  Rebalanced Mode on it used to give "The Box" card instead, which had no art and didn't work.
-* The Fool's arrows now go into the centre of what the enemy's skeleton is drawing, instead of the enemy's centre
-  marker, which on many Slay the Spire 1 enemies sat too far to the right.
-
-### 1.0.12: arrows go all the way through
-* The back half of an arrow (the feathered end) is now drawn behind the enemy again, so the arrow looks like it
-  goes through the body instead of lying on top of it.
-
-### 1.0.11: The Fool's arrows follow the animation
+### 1.0.13: The Fool's arrows follow the animation
 * Arrows stuck in a Slay the Spire 1 enemy are now pinned to the closest part of its animation skeleton, so they
   move with the body (bobbing, attacking, recoiling) like on base-game enemies, instead of floating at a fixed point.
   This works automatically for every enemy, with no changes to the art files.
